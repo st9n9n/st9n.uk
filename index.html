@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stan holley</title>
+<style>
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+ "; }
+  details[open] > summary::before { content: "- "; }
+
+  /* the secrets option is white on the white page */
+  #secrets > summary { color: #fff; }
+  #secrets[open] > summary { color: hotpink; }
+
+  #portrait {
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    width: 150px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+</style>
+</head>
+<body>
+
+<img id="portrait" src="img/default.png" alt="portrait of stan holley">
+
+<details open data-img="img/default.png">
+<summary>stan holley</summary>
+<blockquote>
+
+<details data-img="img/projects.png">
+<summary>projects</summary>
+<blockquote>
+
+<details data-img="img/art.png">
+<summary>art</summary>
+<blockquote>
+
+<details data-img="img/music.png">
+<summary>music</summary>
+<blockquote>
+<i>I make music, most relevantly in a band called <a href="https://instagram.com/ctionfigure">Action Figure</a>.<br>
+<br>
+I also DJ sometimes.</i>
+</blockquote>
+</details>
+
+</blockquote>
+</details>
+
+<details data-img="img/academic.png">
+<summary>academic</summary>
+<blockquote>
+<i>I wrote a paper about space syntax, you can read about it <a href="constraints-on-the-city.html">here</a>.</i>
+</blockquote>
+</details>
+
+<details data-img="img/other.png">
+<summary>other</summary>
+<blockquote>
+<!-- will eventually link to the management website, not built yet -->
+artist management (WIP)
+</blockquote>
+</details>
+
+
+</blockquote>
+</details>
+
+<details data-img="img/documents.png">
+<summary>documents</summary>
+<blockquote>
+
+<a href="cv.html">CV</a>
+</blockquote>
+</details>
+
+<details data-img="img/contact.png">
+<summary>contact</summary>
+<blockquote>
+email - <a href="mailto:stan.holley@gmail.com">stan.holley@gmail.com</a><br>
+instagram - <a href="https://instagram.com/st9n">st9n</a>
+</blockquote>
+</details>
+
+<details id="secrets" data-img="img/secrets.png">
+<summary>secrets</summary>
+<blockquote>
+<i>idk what to put here yet</i>
+</blockquote>
+</details>
+
+</blockquote>
+</details>
+
+<script>
+  // Swap the portrait to whichever branch was opened last.
+  // Closing a branch leaves the current image alone.
+  var portrait = document.getElementById("portrait");
+  document.addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (d.tagName === "DETAILS" && d.open && d.dataset.img) {
+      portrait.src = d.dataset.img;
+    }
+  }, true);
+</script>
+
+</body>
+</html>
